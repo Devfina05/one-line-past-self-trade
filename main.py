@@ -31,7 +31,11 @@ def main() -> None:
     assert 1 <= len(text) <= 280, f"entry must be 1-280 chars, got {len(text)}"
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(text, encoding="utf-8")
+    entry_path = out_dir / "entry.txt"
+    entry_path.write_text(text, encoding="utf-8")
+    # Read it back: what the judge sees must be exactly the line, byte for
+    # byte, with no stray newline or whitespace added on the way out.
+    assert entry_path.read_text(encoding="utf-8") == text
 
 
 if __name__ == "__main__":
